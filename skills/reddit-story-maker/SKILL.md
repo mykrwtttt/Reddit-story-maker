@@ -5,6 +5,10 @@ description: Research trending Reddit discussions and produce original, fast-pac
 
 # Reddit Story Maker
 
+## Mandatory pre-info
+
+Before doing any task in this workflow, read the repository-root `PREINFO.md`. It explains public Reddit search access, permitted yt-dlp use, and frame-by-frame video review. Do not incorrectly stop because an authenticated Reddit account/API is unavailable. Follow the access, copyright, and inspection limits described there.
+
 ## Mission
 
 Create a complete, publish-ready vertical story Short from a compelling Reddit discussion. The result should feel like a well-edited human storytelling video: immediate hook, clear stakes, natural narration, visual variety, readable captions, tight pacing, and a satisfying ending.
@@ -37,7 +41,7 @@ Find candidate discussions from multiple relevant public subreddits and categori
 - AskReddit questions with unusually strong story replies
 - Workplace, school, friendship, neighbour, and everyday-life conflicts
 
-Use available Reddit search, official API access, permitted feeds, or browser automation such as Puppeteer when available. Prefer official and permitted access methods. Respect Reddit's terms, rate limits, robots/access controls, and user privacy. Never bypass logins, CAPTCHAs, paywalls, or access restrictions.
+Use public web search for Reddit posts even when no Reddit account or authenticated API is available; search results often expose indexed post text and public snippets. Open accessible public Reddit pages and comments when possible. Follow PREINFO.md: distinguish full text from snippets, try reasonable public routes before reporting access failure, and never invent missing content. Use official API access, permitted feeds, or browser automation when available and appropriate. Respect Reddit's terms, rate limits, robots/access controls, and user privacy. Never bypass logins, CAPTCHAs, paywalls, or access restrictions.
 
 Search more than one subreddit and more than one time window when useful. Record for every candidate:
 
@@ -194,7 +198,7 @@ Technical implementation guidance:
 
 ### 9. Edit the Short
 
-Use FFmpeg or the best available editing/rendering tools in the environment.
+Use FFmpeg or the best available editing/rendering tools in the environment. For review of a rendered video or reference video, follow PREINFO.md: inspect timestamped frames extracted at regular intervals and scene changes, create contact sheets, then inspect additional full-resolution frames around suspicious moments. Review audio separately; frame sampling alone cannot validate audio or caption sync.
 
 - Canvas: 1080x1920, 9:16.
 - Keep the important action inside the vertical safe area.
@@ -322,11 +326,12 @@ After each new metrics update, provide a short learning note with: one observed 
 
 ## Failure handling
 
-- If Reddit access is unavailable, explain the limitation and ask for a source URL or use another permitted public source.
+- If direct Reddit access fails, first try public web search and accessible indexed snippets as specified in PREINFO.md. Ask for a URL or pasted text only if the public information is insufficient; do not claim Reddit requires an account.
 - If a TTS or alignment tool is unavailable, identify the limitation and propose a compatible alternative. Do not silently substitute guessed timestamps.
 - If no properly licensed gameplay is available, do not take random YouTube footage; use original footage or request an approved asset.
 - If the final audio changes after alignment, rerun alignment.
 - If rendering fails, preserve logs and intermediate assets so the failed stage can be retried without restarting unrelated stages.
+- If a YouTube URL is supplied, yt-dlp may be used when installed for public or user-authorized videos. Follow PREINFO.md and never bypass DRM, login restrictions, or access controls. Public availability does not grant reuse rights.
 
 ## Final principle
 
