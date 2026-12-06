@@ -296,9 +296,9 @@ The default is plain centered captions with no animation. Treat captions as the 
 - Introduce captions in sync with the aligned audio and remove them promptly after the phrase finishes.
 - Keep line breaks natural, avoid splitting names or phrases awkwardly, and avoid isolated tiny words where possible.
 - Keep captions within platform-safe margins and away from important gameplay action or interface areas.
-- Maintain consistent font, outline/shadow, placement, and animation rules throughout a video.
+- Maintain the same font, outline/shadow, and centered placement throughout the video.
 - Avoid all animation and visual effects on captions.
-- Provide a clean static fallback style if the renderer cannot support advanced animation.
+- Keep captions static; no advanced animation is needed.
 
 Preview the centered captions on a phone-sized 9:16 frame. If the viewer must pause to read, simplify the phrase grouping. Caption timing must come from the word-level alignment workflow above.
 
