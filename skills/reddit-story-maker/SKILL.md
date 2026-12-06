@@ -40,7 +40,7 @@ The finished Short must contain only these two visual elements:
 
 Nothing else may be added on screen. Do not add a title, headline, hook text separate from the spoken captions, subtitles header, username, subreddit label, source card, watermark, logo, emoji, progress bar, follow/subscribe prompt, call to action, end card, credits overlay, decorative shapes, or any other extra text or graphic. The hook must be spoken in the narration and shown only as its matching caption.
 
-Caption appearance must stay plain and consistent: readable font, high contrast, and only a subtle outline or shadow if needed for legibility. Show the exact spoken words, centered. Do not use bouncing, zooming, popping, karaoke word highlighting, color-changing words, flashing, shaking, animated backgrounds, or other caption effects. Use simple phrase-by-phrase caption changes timed to the voice; no extra animation.
+Caption appearance must stay plain and consistent: readable font, high contrast, and only a subtle outline or shadow if needed for legibility. Show **one spoken word at a time**, centered horizontally and vertically. Each word must appear as it is spoken and disappear before the next word appears; do not display full sentence or multi-word caption lines. Keep the exact spoken wording and punctuation, with no added text. Do not use bouncing, zooming, popping, karaoke word highlighting, color-changing words, flashing, shaking, animated backgrounds, or other caption effects. The only change is the word itself being replaced in sync with the narration; keep the style static.
 
 Do not add transitions, filters, camera shakes, artificial zooms, stickers, visual effects, or sound effects just to make the edit look busy. Keep the source footage natural and full-screen; use a straightforward cut only when a genuine scene change is needed. Background music is off by default. Add it only if the user explicitly asks for it.
 
@@ -226,9 +226,10 @@ Use FFmpeg or the best available editing/rendering tools in the environment. For
 - Keep voiceover clear and dominant.
 - Use quiet, mood-appropriate background music only when it adds value. Music must be properly licensed for the intended use.
 - Use sound effects sparingly and only from reusable/licensed sources.
-- Captions must be centered horizontally and vertically, with simple high-contrast styling. Keep them to the exact narration only.
+- Captions must show one spoken word at a time, centered horizontally and vertically, with simple high-contrast styling.
+- Each word must be synchronized to its actual spoken timing; do not show full lines or phrase groups.
 - Do not add separate hook text, titles, labels, logos, watermarks, calls to action, end cards, emojis, or any other overlay.
-- Do not animate captions or highlight individual words. Use plain phrase-by-phrase caption changes synchronized to the final audio.
+- Do not animate, highlight, bounce, or recolor the words. Only replace the displayed word as narration progresses.
 - Do not add filters, zooms, shakes, transitions, stickers, decorative graphics, or sound effects. Background music stays off unless explicitly requested.
 - Do not add a logo, watermark, or creator face unless requested.
 
@@ -242,7 +243,7 @@ Before exporting, verify all of the following:
 - Captions match the actual spoken words.
 - Word timing is aligned to the final audio and suspicious regions have been checked.
 - No caption appears substantially early or late.
-- Captions are centered, plain, readable, and contain no extra text or animation.
+- Captions are centered, plain, readable, show exactly one spoken word at a time, and contain no extra text or animation.
 - The final video and narration have the required 1.20x speed-up, and captions were realigned to the sped-up audio.
 - Narration/music balance, clipping, silence, and loudness checks have been completed or clearly marked unavailable.
 - Visuals change in a way that supports the story.
@@ -289,18 +290,19 @@ Before scripting, write a one-sentence story spine: who wants/does what, what go
 
 ### 10.2 Caption appearance and readability
 
-The default is plain centered captions with no animation. Treat captions as the only on-screen text.
+The default is one-word-at-a-time centered captions with no animation. Treat captions as the only on-screen text.
 
-- Use short phrase groups sized to the narration pace; keep each group readable at phone size.
-- Do not highlight individual words, change word colors, or animate captions. Keep one consistent caption style.
-- Introduce captions in sync with the aligned audio and remove them promptly after the phrase finishes.
-- Keep line breaks natural, avoid splitting names or phrases awkwardly, and avoid isolated tiny words where possible.
+- Display exactly one spoken word at a time, using its own aligned start and end timestamps.
+- Replace the previous word with the next word as the narration progresses; never combine words into a full line or phrase.
+- Keep the word large enough to read on a phone, with one consistent font, size, color, and position.
+- Preserve punctuation with the spoken word where appropriate; do not add words that are not in the narration.
+- Keep each word visible for its actual spoken duration and avoid gaps or overlaps unless the audio genuinely contains a pause.
 - Keep captions within platform-safe margins and away from important gameplay action or interface areas.
 - Maintain the same font, outline/shadow, and centered placement throughout the video.
 - Avoid all animation and visual effects on captions.
 - Keep captions static; no advanced animation is needed.
 
-Preview the centered captions on a phone-sized 9:16 frame. If the viewer must pause to read, simplify the phrase grouping. Caption timing must come from the word-level alignment workflow above.
+Preview the one-word captions on a phone-sized 9:16 frame. Check that each word is readable and changes exactly with the speech. Caption timing must come from the word-level alignment workflow above.
 
 ### 10.3 Audio finishing and validation
 
