@@ -40,7 +40,7 @@ The finished Short must contain only these two visual elements:
 
 Nothing else may be added on screen. Do not add a title, headline, hook text separate from the spoken captions, subtitles header, username, subreddit label, source card, watermark, logo, emoji, progress bar, follow/subscribe prompt, call to action, end card, credits overlay, decorative shapes, or any other extra text or graphic. The hook must be spoken in the narration and shown only as its matching caption.
 
-Caption appearance must stay plain and consistent: readable font, high contrast, and only a subtle outline or shadow if needed for legibility. Show **one spoken word at a time**, centered horizontally and vertically. Each word must appear as it is spoken and disappear before the next word appears; do not display full sentence or multi-word caption lines. Keep the exact spoken wording and punctuation, with no added text. Do not use bouncing, zooming, popping, karaoke word highlighting, color-changing words, flashing, shaking, animated backgrounds, or other caption effects. The only change is the word itself being replaced in sync with the narration; keep the style static.
+Caption appearance must stay plain and consistent, but must use a deliberate custom display font rather than the renderer's generic/default font. Use **Anton Bold** as the primary caption font (or a properly licensed bundled equivalent such as Archivo Black if Anton is unavailable). Bundle the actual font file with the project/assets, confirm the renderer loads it, and keep the font license with the project. Never silently fall back to a generic system font; report the fallback if the chosen font cannot be loaded. Keep high contrast and use only a subtle outline or shadow if needed for legibility. Show **one spoken word at a time**, centered horizontally and vertically. Each word must appear as it is spoken and disappear before the next word appears; do not display full sentence or multi-word caption lines. Keep the exact spoken wording and punctuation, with no added text. Do not use bouncing, zooming, popping, karaoke word highlighting, color-changing words, flashing, shaking, animated backgrounds, or other caption effects. The only change is the word itself being replaced in sync with the narration; keep the style static.
 
 Do not add transitions, filters, camera shakes, artificial zooms, stickers, visual effects, or sound effects just to make the edit look busy. Keep the source footage natural and full-screen; use a straightforward cut only when a genuine scene change is needed. Background music is off by default. Add it only if the user explicitly asks for it.
 
@@ -318,7 +318,8 @@ The default is one-word-at-a-time centered captions with no animation. Treat cap
 
 - Display exactly one spoken word at a time, using its own aligned start and end timestamps.
 - Replace the previous word with the next word as the narration progresses; never combine words into a full line or phrase.
-- Keep the word large enough to read on a phone, with one consistent font, size, color, and position.
+- Use the bundled **Anton Bold** font for a distinctive, bold, compact look. If it is unavailable, use a bundled, properly licensed **Archivo Black** font. Do not use a generic system/default font as the intended design. Verify the font file is loaded by the actual render process, not merely present in the repository.
+- Keep the word large enough to read on a phone, with one consistent font, size, color, and position. Use a consistent title-case or uppercase treatment; do not randomly change casing between words.
 - Preserve punctuation with the spoken word where appropriate; do not add words that are not in the narration.
 - Keep each word visible for its actual spoken duration and avoid gaps or overlaps unless the audio genuinely contains a pause.
 - Keep the caption centered as required. Ensure the footage behind the center is not so visually busy that the word becomes difficult to read; do not move captions away from the center.
@@ -326,7 +327,7 @@ The default is one-word-at-a-time centered captions with no animation. Treat cap
 - Avoid all animation and visual effects on captions.
 - Keep captions static; no advanced animation is needed.
 
-Preview the one-word captions on a phone-sized 9:16 frame. Check that each word is readable and changes exactly with the speech. Caption timing must come from the word-level alignment workflow above.
+Preview the one-word captions on a phone-sized 9:16 frame. Check that each word is readable and changes exactly with the speech, and verify visually that the custom font really rendered (not a silent system-font fallback). Caption timing must come from the word-level alignment workflow above. Keep the font file and its license in the deliverables/source assets.
 
 ### 10.3 Audio finishing and validation
 
