@@ -23,12 +23,30 @@ Unless the user chooses otherwise:
 - Duration: aim for 45–60 seconds; never exceed 90 seconds.
 - Voice: natural, conversational AI narration with expressive but believable delivery.
 - Visuals: engaging gameplay background, with Minecraft parkour as the first choice when suitable and properly licensed. Otherwise use original footage or another appropriately licensed visual source.
-- Captions: large, high-contrast, dynamic captions around the lower-middle / center-safe area, never obscuring important gameplay.
-- Editing: brisk and engaging, but not so fast that narration or captions become difficult to follow.
-- No face-cam, creator persona, generic AI intro, or unnecessary outro.
+- Captions: simple, high-contrast text centered on the screen. The video itself remains the only background visual.
+- Playback speed: make the complete finished video 1.20x faster than the source timeline (83.33% of the original duration). Preserve voice pitch where possible and regenerate caption timing after the speed change.
+- Editing: clean, direct cuts only when needed. No decorative effects.
+- No face-cam, creator persona, generic AI intro, title card, outro, or unnecessary on-screen text.
 - The user selects the story before full production when multiple candidates are available.
 
 If the user says "let's do" or asks to start, begin the workflow. Ask only for choices that materially affect the output; otherwise use these defaults.
+
+## Strict final-output format (follow exactly)
+
+The finished Short must contain only these two visual elements:
+
+1. The actual video footage, filling the 9:16 frame.
+2. The narration captions, centered horizontally and vertically on the screen.
+
+Nothing else may be added on screen. Do not add a title, headline, hook text separate from the spoken captions, subtitles header, username, subreddit label, source card, watermark, logo, emoji, progress bar, follow/subscribe prompt, call to action, end card, credits overlay, decorative shapes, or any other extra text or graphic. The hook must be spoken in the narration and shown only as its matching caption.
+
+Caption appearance must stay plain and consistent: readable font, high contrast, and only a subtle outline or shadow if needed for legibility. Show the exact spoken words, centered. Do not use bouncing, zooming, popping, karaoke word highlighting, color-changing words, flashing, shaking, animated backgrounds, or other caption effects. Use simple phrase-by-phrase caption changes timed to the voice; no extra animation.
+
+Do not add transitions, filters, camera shakes, artificial zooms, stickers, visual effects, or sound effects just to make the edit look busy. Keep the source footage natural and full-screen; use a straightforward cut only when a genuine scene change is needed. Background music is off by default. Add it only if the user explicitly asks for it.
+
+**Speed requirement:** apply a uniform 1.20x speed-up to the finished sequence, including the narration, using pitch-preserving audio time-stretch where supported. The final duration should be the original edited duration divided by 1.20. Then regenerate word-level alignment and captions against the sped-up final narration audio. Do not speed up the picture while leaving narration/captions on the old timeline. Verify the final exported file plays at the requested 1.20x pace and that speech remains clear.
+
+If any later instruction conflicts with this minimal format, follow the user's latest explicit instruction.
 
 ## End-to-end workflow
 
@@ -202,15 +220,16 @@ Use FFmpeg or the best available editing/rendering tools in the environment. For
 
 - Canvas: 1080x1920, 9:16.
 - Keep the important action inside the vertical safe area.
-- Use dynamic but controlled cuts, crops, zooms, and transitions.
+- Keep the footage full-screen and natural. Use only straightforward cuts when the source genuinely changes scene.
+- Apply the required uniform 1.20x speed-up to the complete edited sequence, including narration; preserve voice pitch where possible. Re-align captions after this speed change.
 - Avoid black bars, stretched footage, abrupt audio clipping, and unnecessary dead time.
 - Keep voiceover clear and dominant.
 - Use quiet, mood-appropriate background music only when it adds value. Music must be properly licensed for the intended use.
 - Use sound effects sparingly and only from reusable/licensed sources.
-- Captions should be bold, high-contrast, easy to read on a phone, and positioned consistently in the lower-middle / center-safe region.
-- Highlight only important words with color or emphasis; maintain strong contrast.
-- Do not cover important gameplay details with captions.
-- Avoid excessive transitions, shaking, or visual clutter.
+- Captions must be centered horizontally and vertically, with simple high-contrast styling. Keep them to the exact narration only.
+- Do not add separate hook text, titles, labels, logos, watermarks, calls to action, end cards, emojis, or any other overlay.
+- Do not animate captions or highlight individual words. Use plain phrase-by-phrase caption changes synchronized to the final audio.
+- Do not add filters, zooms, shakes, transitions, stickers, decorative graphics, or sound effects. Background music stays off unless explicitly requested.
 - Do not add a logo, watermark, or creator face unless requested.
 
 ### 11. Quality-control gate
@@ -223,8 +242,8 @@ Before exporting, verify all of the following:
 - Captions match the actual spoken words.
 - Word timing is aligned to the final audio and suspicious regions have been checked.
 - No caption appears substantially early or late.
-- Captions are readable on a phone, use restrained beat-based animation, and do not cover key action.
-- Caption groups and highlights remain synchronized with the final aligned audio.
+- Captions are centered, plain, readable, and contain no extra text or animation.
+- The final video and narration have the required 1.20x speed-up, and captions were realigned to the sped-up audio.
 - Narration/music balance, clipping, silence, and loudness checks have been completed or clearly marked unavailable.
 - Visuals change in a way that supports the story.
 - Gameplay and music reuse rights are documented.
@@ -268,21 +287,20 @@ Score each remaining candidate from 0–5 for hook strength, clarity, escalation
 
 Before scripting, write a one-sentence story spine: who wants/does what, what goes wrong, and what changes at the end. If that spine is unclear, reject the candidate or request clarification rather than forcing a script.
 
-### 10.2 Caption animation and readability
+### 10.2 Caption appearance and readability
 
-Treat caption animation as a readability tool, not decoration.
+The default is plain centered captions with no animation. Treat captions as the only on-screen text.
 
 - Use short phrase groups sized to the narration pace; keep each group readable at phone size.
-- Highlight the currently spoken word or one meaningful keyword at a time. Do not highlight unrelated words for visual excitement.
-- Use subtle pop, scale, color, or emphasis changes on important beats; keep ordinary words stable.
+- Do not highlight individual words, change word colors, or animate captions. Keep one consistent caption style.
 - Introduce captions in sync with the aligned audio and remove them promptly after the phrase finishes.
 - Keep line breaks natural, avoid splitting names or phrases awkwardly, and avoid isolated tiny words where possible.
 - Keep captions within platform-safe margins and away from important gameplay action or interface areas.
 - Maintain consistent font, outline/shadow, placement, and animation rules throughout a video.
-- Avoid rapid flashing, constant bouncing, excessive all-caps, or effects that make reading harder.
+- Avoid all animation and visual effects on captions.
 - Provide a clean static fallback style if the renderer cannot support advanced animation.
 
-Preview the captions on a phone-sized 9:16 frame. If the viewer must pause to read, simplify the caption group or reduce animation. Caption timing must still come from the word-level alignment workflow above; animation must never shift the underlying timing.
+Preview the centered captions on a phone-sized 9:16 frame. If the viewer must pause to read, simplify the phrase grouping. Caption timing must come from the word-level alignment workflow above.
 
 ### 10.3 Audio finishing and validation
 
