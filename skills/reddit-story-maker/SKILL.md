@@ -110,7 +110,7 @@ Write a fresh narration rather than copying the post. Preserve the core sequence
 
 Script structure:
 
-1. **Hook (first 1–3 seconds):** a specific, curiosity-building line that immediately introduces the unusual situation.
+1. **Cold open (first second):** begin directly with the most compelling, concrete part of the conflict. No greeting, context dump, "this person", "so basically", or slow introduction. The viewer should understand the unusual situation immediately.
 2. **Setup:** explain who is involved and what happened, without a long introduction.
 3. **Escalation:** add the important developments in a logical order.
 4. **Payoff:** deliver the strongest reveal, decision, or consequence.
@@ -123,10 +123,34 @@ Writing rules:
 - Avoid generic openings such as "Today we're reading a Reddit story."
 - Avoid repetitive AI-style phrases, fake cliffhangers, forced slang, and exaggerated claims.
 - Do not add an engagement-bait outro or ask for likes unless the user explicitly wants one.
-- Keep the script within the target duration at a realistic speaking pace.
+- Keep the script within the target duration at a realistic speaking pace. Prefer the shortest version that preserves the full conflict and payoff; do not add filler to hit a duration target.
+- Make every sentence earn its place: reveal a new fact, raise the stakes, clarify a decision, or deliver the payoff. Remove repeated context and explanations viewers can infer.
+- Put the most interesting information early, but do not reveal the entire payoff in the opening. Create a clear question the story will answer.
+- Do not manufacture cliffhangers. Resolve the opening question before the video ends.
 - Provide an estimated duration based on the chosen voice and measured audio after synthesis, not word count alone.
 
 Present the script for user approval before expensive full video rendering unless the user asks for automatic production.
+
+### 4.1 Retention-first story structure
+
+Treat the first seconds as the highest-priority part of the edit. The goal is to make the premise immediately understandable and give viewers a reason to stay, without misleading them.
+
+- Start on the first spoken word and the actual story footage. No black lead-in, fade-in, logo, title card, channel introduction, or silent setup.
+- The opening sentence must contain a specific person/relationship, action, conflict, or consequence. Avoid vague teasers such as "you won't believe what happened" or context-free pronouns such as "she did this".
+- Lead with the strongest accurate detail from the source. Do not invent stakes, exaggerate the source, or promise a twist that never arrives.
+- Establish the central question or conflict immediately. Give enough context to understand it, then move forward.
+- Deliver a meaningful new development frequently. Remove any sentence that repeats information, delays the decision, or adds background that does not affect the outcome.
+- Place the strongest reveal or consequence in the latter part of the video, but leave enough time for viewers to understand it. Do not pad the ending or add an engagement-bait outro.
+- Choose duration from the story's natural length. Prefer a tight 30–45 seconds when the complete story works at that length; use 45–60 seconds only when the story genuinely needs it. Never stretch a short story to reach a target.
+- Read the script aloud at the intended 1.20x final pace before rendering. If the hook is unclear, the narration sounds rushed, or any sentence is hard to understand, revise it.
+- Create three genuinely different, source-faithful opening-line candidates during scripting. Score each for instant clarity, specificity, curiosity, and accuracy; select the strongest. Do not render three versions unless the user asks for testing.
+
+Opening-line check:
+1. Can a new viewer understand the situation without prior context?
+2. Does the first sentence introduce a specific conflict or unusual fact?
+3. Does it create a question the rest of the story answers?
+4. Is every claim supported by the Reddit source?
+If any answer is no, rewrite the opening before production.
 
 ### 5. Generate the voiceover
 
@@ -188,7 +212,7 @@ Required timing workflow:
 2. Run word-level speech recognition / forced alignment against that exact audio file. Prefer a reliable word-level aligner such as WhisperX or another maintained forced-alignment tool supported by the environment.
 3. Use the actual final narration text as the alignment transcript, corrected to match the spoken audio exactly.
 4. Produce a timestamp for every spoken word, with start and end times in seconds (or milliseconds).
-5. Convert aligned words into readable caption groups without changing their wording or order.
+5. Keep each aligned word as its own caption event. Never combine words into a sentence or phrase.
 6. Generate subtitles/overlays from those word timestamps.
 7. Re-check the captions against the final mixed and rendered audio after all editing, trimming, speed changes, or audio replacement.
 
@@ -199,8 +223,8 @@ Caption synchronization rules:
 - Caption start/end times must come from audio alignment, not guessed timing.
 - Preserve spoken wording, contractions, names, and meaningful punctuation. Do not silently replace the spoken words with a cleaner script.
 - Handle pauses naturally; captions should not remain on screen through long silent gaps unless the design intentionally uses a short beat.
-- Group words into short, readable phrases while preserving each word's aligned timing. Use word-by-word highlighting or karaoke-style emphasis when it improves readability.
-- Keep caption changes smooth and legible. Avoid flashing each word too quickly for viewers to read.
+- Display exactly one spoken word at a time, using that word's own aligned start and end timestamps. Never combine words into phrase or sentence captions. Do not use karaoke highlighting or word-by-word effects.
+- Keep each word on screen long enough to read at normal phone playback. If a word is too brief to read, adjust the narration timing naturally or use a brief readable hold without overlapping the next word. Never flash words rapidly.
 - If the aligner produces low-confidence or implausible timestamps, flag and manually correct those regions by listening to the audio.
 - If speech recognition and the intended script disagree, trust the actual audio and fix the audio or transcript before rendering.
 - If the audio is sped up, slowed down, cut, or rearranged, rerun alignment on the edited narration track.
@@ -297,7 +321,7 @@ The default is one-word-at-a-time centered captions with no animation. Treat cap
 - Keep the word large enough to read on a phone, with one consistent font, size, color, and position.
 - Preserve punctuation with the spoken word where appropriate; do not add words that are not in the narration.
 - Keep each word visible for its actual spoken duration and avoid gaps or overlaps unless the audio genuinely contains a pause.
-- Keep captions within platform-safe margins and away from important gameplay action or interface areas.
+- Keep the caption centered as required. Ensure the footage behind the center is not so visually busy that the word becomes difficult to read; do not move captions away from the center.
 - Maintain the same font, outline/shadow, and centered placement throughout the video.
 - Avoid all animation and visual effects on captions.
 - Keep captions static; no advanced animation is needed.
@@ -320,6 +344,23 @@ After the narration is generated, perform a dedicated audio-finishing pass befor
 Complete all narration edits, mixing, speed changes, and trims before running final word-level alignment. If the audio changes afterward, rerun alignment and subtitle generation against the changed narration track. Preserve the clean voiceover and final mixed audio as separate files when possible.
 
 ### 10.4 Performance learning loop
+
+When the user shares YouTube Shorts analytics, diagnose the funnel in this order rather than making generic claims:
+
+1. **Viewed vs. swiped away / stayed to watch:** treat a low stayed-to-watch share as an opening problem to investigate first. Inspect the first frame, first spoken words, immediate premise clarity, audio start, and whether the video begins with dead time.
+2. **Average view duration and average percentage viewed:** interpret these relative to the exact video length. Never confuse a time display such as 0:22 with 0.22 seconds. Look for likely drop-off points in the retention graph when available.
+3. **Engagement:** likes and comments on a small number of views are weak evidence. Do not diagnose a story as bad from zero comments alone. Check whether the story gives viewers a meaningful emotional response or genuine dilemma without adding artificial calls to action.
+4. **Sample size and timing:** early metrics can move as more viewers are shown the Short. Treat them as an initial diagnostic signal, not a final verdict. Do not use "wait for the algorithm" to avoid identifying fixable creative problems.
+
+For every diagnosis, separate:
+- **Observed:** metrics the user actually supplied.
+- **Likely cause:** a testable explanation, not a certainty.
+- **Next change:** one or two specific changes to test.
+- **What to keep fixed:** preserve other elements so the test remains interpretable.
+
+If stayed-to-watch is weak, prioritize the cold open and first-frame relevance before changing background music, adding effects, or redesigning the entire video. If the opening performs acceptably but average percentage viewed is weak, inspect pacing, repeated context, narration clarity, story escalation, and payoff placement. Do not assume captions alone caused poor retention without evidence.
+
+For each published video, store only useful fields such as:
 
 Maintain an optional data/performance-history.json for learning from videos the user actually publishes. Do not invent or estimate channel analytics.
 
