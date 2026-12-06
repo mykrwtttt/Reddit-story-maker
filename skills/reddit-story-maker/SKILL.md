@@ -22,7 +22,7 @@ Unless the user chooses otherwise:
 - Format: vertical 9:16, 1080x1920.
 - Duration: aim for 45–60 seconds; never exceed 90 seconds.
 - Voice: natural, conversational AI narration with expressive but believable delivery.
-- Visuals: engaging gameplay background, with Minecraft parkour as the first choice when suitable and properly licensed. Otherwise use original footage or another appropriately licensed visual source.
+- Visuals: use gameplay videos already stored in the user's Google Drive only. Select suitable Minecraft parkour or other gameplay from that Drive library. Never search the web, YouTube, stock sites, other cloud drives, or external sources for replacement gameplay. If Drive is unavailable, empty, or has no suitable clip, stop and ask the user; do not substitute footage from elsewhere.
 - Captions: simple, high-contrast text centered on the screen. The video itself remains the only background visual.
 - Playback speed: make the complete finished video 1.20x faster than the source timeline (83.33% of the original duration). Preserve voice pitch where possible and regenerate caption timing after the speed change.
 - Editing: clean, direct cuts only when needed. No decorative effects.
@@ -197,26 +197,20 @@ Before accepting a voiceover, listen to it as a viewer rather than relying only 
 - If a line sounds unnatural, revise the wording or regenerate that section. Do not attempt to hide a poor read with excessive speed or sound effects.
 - Re-listen to the complete narration after all edits and again in the final mix.
 
-### 6. Obtain suitable background footage
+### 6. Obtain gameplay footage — Google Drive only
 
-Prefer, in this order:
+**The user's Google Drive is the only permitted source for gameplay background videos.** Do not obtain gameplay footage from anywhere else.
 
-1. Original gameplay recorded or generated for this project.
-2. Gameplay with a clear license that permits the intended reuse and monetization.
-3. Properly licensed stock footage or other reusable visual material.
+- Use the connected Google Drive integration to browse/search the user's Drive for existing gameplay videos.
+- Select clips only from files actually found in that Drive. Prefer suitable Minecraft parkour when available; otherwise choose another gameplay video already stored there.
+- Inspect available filenames, metadata, thumbnails, and/or preview frames to identify suitable footage. Do not assume a file exists based on its name alone.
+- Keep a record of the exact Drive file name and file identifier used for each video segment so the source can be traced.
+- Do not search YouTube, Reddit, websites, stock libraries, public repositories, other cloud drives, or the general web for gameplay footage. Do not download external gameplay or generate substitute gameplay.
+- Do not use a YouTube URL or a video supplied elsewhere as gameplay unless the user explicitly changes this Drive-only rule.
+- If Drive is not connected or accessible, explain that and ask the user to connect it or provide access. If Drive contains no suitable gameplay, ask the user to add a suitable video to Drive. **Never silently fall back to another source.**
+- Respect the user's Drive permissions. Do not access files outside the connected account's authorized scope.
 
-Minecraft parkour is the default visual direction when suitable. The user may choose another permitted gameplay style or allow the workflow to select footage that fits the story.
-
-Important rights rules:
-
-- A YouTube video is not automatically free to reuse because it is publicly viewable or because its uploader says "no copyright."
-- Verify the actual license and its conditions, including attribution and commercial-use permissions.
-- Do not download or reuse random creators' gameplay without permission or a valid license.
-- Keep a record of the source, creator, license, required attribution, and date obtained.
-- Do not remove watermarks or misrepresent ownership.
-- If no suitable licensed footage is available, use original visuals or ask the user for footage.
-
-Build a reusable local footage library only from assets whose reuse rights are documented. Track each asset's source and license. Avoid showing the same background repeatedly when alternatives are available.
+The Drive-only rule applies to gameplay backgrounds, not to researching Reddit stories or inspecting a video the user explicitly supplies as a reference.
 
 ### 6.1 Gameplay continuity and variety check
 
@@ -228,7 +222,7 @@ Choose footage segments deliberately rather than filling the timeline with arbit
 - Detect and reject frozen frames, loading screens, accidental pauses, abrupt unrelated scene changes, distracting HUD elements, and footage that becomes visually confusing after vertical cropping.
 - Check continuity across cuts: no sudden black frame, unintended jump in playback speed, or audio/video mismatch.
 - Keep footage visually varied but restrained. Do not add random cuts merely to create activity.
-- Verify documented reuse permissions for every selected clip and retain source/license records.
+- Verify that every gameplay clip came from the user's Google Drive and retain its Drive file identifier and source/license notes when available.
 
 ### 7. Build a visual plan
 
@@ -472,7 +466,7 @@ After each new metrics update, provide a short learning note with: one observed 
 
 - If direct Reddit access fails, first try public web search and accessible indexed snippets as specified in PREINFO.md. Ask for a URL or pasted text only if the public information is insufficient; do not claim Reddit requires an account.
 - If a TTS or alignment tool is unavailable, identify the limitation and propose a compatible alternative. Do not silently substitute guessed timestamps.
-- If no properly licensed gameplay is available, do not take random YouTube footage; use original footage or request an approved asset.
+- If no suitable gameplay video is available in the user's Google Drive, do not use footage from anywhere else. Ask the user to add a suitable video to Drive or explicitly change the source rule.
 - If the final audio changes after alignment, rerun alignment.
 - If rendering fails, preserve logs and intermediate assets so the failed stage can be retried without restarting unrelated stages.
 - If a YouTube URL is supplied, yt-dlp may be used when installed for public or user-authorized videos. Follow PREINFO.md and never bypass DRM, login restrictions, or access controls. Public availability does not grant reuse rights.
