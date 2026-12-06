@@ -209,7 +209,7 @@ Use FFmpeg or the best available editing/rendering tools in the environment.
 - Avoid excessive transitions, shaking, or visual clutter.
 - Do not add a logo, watermark, or creator face unless requested.
 
-### 10. Quality-control gate
+### 11. Quality-control gate
 
 Before exporting, verify all of the following:
 
@@ -219,7 +219,9 @@ Before exporting, verify all of the following:
 - Captions match the actual spoken words.
 - Word timing is aligned to the final audio and suspicious regions have been checked.
 - No caption appears substantially early or late.
-- Captions are readable on a phone and do not cover key action.
+- Captions are readable on a phone, use restrained beat-based animation, and do not cover key action.
+- Caption groups and highlights remain synchronized with the final aligned audio.
+- Narration/music balance, clipping, silence, and loudness checks have been completed or clearly marked unavailable.
 - Visuals change in a way that supports the story.
 - Gameplay and music reuse rights are documented.
 - No private identifying details are exposed.
@@ -228,7 +230,7 @@ Before exporting, verify all of the following:
 
 If a check fails, fix and render again. Do not label a video publish-ready if synchronization or rights checks are incomplete.
 
-### 11. Deliverables
+### 12. Deliverables
 
 Provide:
 
@@ -239,9 +241,77 @@ Provide:
 - Subtitle file (ASS or equivalent).
 - Source and license notes for footage/music.
 - Suggested YouTube title, short description, and relevant hashtags.
+- Audio QC notes (loudness/peak/silence checks and any processing).
+- Optional performance-history entry and one learning note when post-publication metrics are supplied.
 - A short QC report including duration, resolution, caption-sync validation, and any limitations.
 
 Use descriptive filenames and keep intermediate files organized. Do not claim a file was created unless the tool or runtime confirms it exists.
+
+
+### 10.1 Story quality filter (before scripting)
+
+Apply a strict pass/fail filter before a candidate reaches the shortlist. Reject or heavily downgrade a story when:
+
+- The premise is confusing and cannot be explained simply in one sentence.
+- There is no meaningful conflict, change, reveal, decision, or consequence.
+- The post is mostly a rant, repeated context, unrelated details, or a list of events with no narrative arc.
+- The ending is missing, too vague, or depends on inventing information.
+- The story is so long or complicated that shortening it would distort its meaning.
+- The only appeal is shock, humiliation, harassment, private information, or an unverified accusation.
+- It substantially duplicates a previously used story or a recent candidate.
+
+Score each remaining candidate from 0–5 for hook strength, clarity, escalation, payoff, emotional interest, short-form suitability, and originality. Use the score as a decision aid, not as a substitute for judgment. Prefer stories with a clear setup and earned payoff; do not shortlist weak stories just to fill three slots. If fewer than three pass, show fewer and explain why. Record concise rejection reasons so the same weak candidates are not repeatedly reconsidered.
+
+Before scripting, write a one-sentence story spine: who wants/does what, what goes wrong, and what changes at the end. If that spine is unclear, reject the candidate or request clarification rather than forcing a script.
+
+### 10.2 Caption animation and readability
+
+Treat caption animation as a readability tool, not decoration.
+
+- Use short phrase groups sized to the narration pace; keep each group readable at phone size.
+- Highlight the currently spoken word or one meaningful keyword at a time. Do not highlight unrelated words for visual excitement.
+- Use subtle pop, scale, color, or emphasis changes on important beats; keep ordinary words stable.
+- Introduce captions in sync with the aligned audio and remove them promptly after the phrase finishes.
+- Keep line breaks natural, avoid splitting names or phrases awkwardly, and avoid isolated tiny words where possible.
+- Keep captions within platform-safe margins and away from important gameplay action or interface areas.
+- Maintain consistent font, outline/shadow, placement, and animation rules throughout a video.
+- Avoid rapid flashing, constant bouncing, excessive all-caps, or effects that make reading harder.
+- Provide a clean static fallback style if the renderer cannot support advanced animation.
+
+Preview the captions on a phone-sized 9:16 frame. If the viewer must pause to read, simplify the caption group or reduce animation. Caption timing must still come from the word-level alignment workflow above; animation must never shift the underlying timing.
+
+### 10.3 Audio finishing and validation
+
+After the narration is generated, perform a dedicated audio-finishing pass before final alignment and rendering.
+
+- Normalize narration to a consistent, comfortable loudness using a suitable loudness target for the platform and delivery format.
+- Check peaks and true peaks to prevent clipping; use limiting only as needed and avoid audible pumping or distortion.
+- Remove unintended long silences, clicks, abrupt cuts, and excessive room noise where practical without damaging natural pauses.
+- Use gentle EQ, compression, de-essing, or noise reduction only when they improve intelligibility; avoid harsh or overprocessed voices.
+- Keep background music clearly below narration and automatically duck it while speech is present.
+- Keep music and sound effects licensed for the intended use, and avoid effects that compete with spoken words.
+- Listen to the complete mix on headphones and a phone speaker. Check the opening hook, quiet words, transitions, and ending.
+- Measure the final exported audio for clipping, silence, and loudness consistency. Report the checks performed; do not claim a check that the tools did not perform.
+
+Complete all narration edits, mixing, speed changes, and trims before running final word-level alignment. If the audio changes afterward, rerun alignment and subtitle generation against the changed narration track. Preserve the clean voiceover and final mixed audio as separate files when possible.
+
+### 10.4 Performance learning loop
+
+Maintain an optional data/performance-history.json for learning from videos the user actually publishes. Do not invent or estimate channel analytics.
+
+For each published video, store only useful fields such as:
+
+- Video ID or URL and publication date.
+- Story category and a short non-sensitive premise label.
+- Hook approach, narration duration, and pacing notes.
+- Caption style and visual/footage style.
+- Views, average view duration, viewed-vs-swiped-away rate, and retention milestones when the user provides or authorizes access to them.
+- Date and age of each metrics snapshot, because performance changes over time.
+- Brief notes about what worked and what did not.
+
+Use performance history to form cautious hypotheses about which story categories, hook approaches, pacing, caption treatments, and visual patterns are worth testing next. Compare videos at similar ages and avoid drawing conclusions from one upload or raw views alone. Do not promise that a pattern will go viral or guarantee future results.
+
+After each new metrics update, provide a short learning note with: one observed strength, one likely improvement, and one specific change to test next. Change one or two variables at a time where practical so results remain interpretable. Keep the user's creative defaults unless evidence and the user's approval justify changing them. Never store passwords, private account tokens, or unrelated personal information. If analytics are unavailable, ask the user to share metrics or continue without this loop.
 
 ## Operating modes
 
