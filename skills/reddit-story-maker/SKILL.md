@@ -152,6 +152,26 @@ Opening-line check:
 4. Is every claim supported by the Reddit source?
 If any answer is no, rewrite the opening before production.
 
+### 4.2 Hook testing before production
+
+For the selected story, develop three distinct opening approaches that remain fully faithful to the source. Examples of approaches include starting with the central conflict, the unusual consequence, or the key decision. Do not create misleading clickbait or reveal a payoff that the source does not contain.
+
+- Score each candidate for instant comprehension, specificity, curiosity, emotional relevance, and factual accuracy.
+- Select the strongest opening and explain the choice briefly in the production notes.
+- Keep the rest of the script consistent with the selected hook; do not change the underlying story to force a stronger opening.
+- Do not publish duplicate versions of the same Short merely to test small hook variations. Use the alternatives for internal review or a user-requested controlled test.
+
+### 4.3 Story compression pass
+
+After the first script draft, perform a dedicated compression edit:
+
+- Remove repeated facts, filler phrases, throat-clearing, unnecessary transitions, and details that do not affect the conflict or payoff.
+- Replace long explanations with concise, natural wording while preserving the source's meaning and important context.
+- Keep the sequence understandable; never remove a fact needed to understand a later decision or reveal.
+- Read the compressed version aloud at the intended delivery pace. Fix tongue-twisters, unnatural phrasing, and rushed sentences.
+- Compare the draft and compressed version to ensure no important nuance, qualification, or source attribution was lost.
+- Prefer a shorter complete story over padding. Do not cut purely to hit an arbitrary duration.
+
 ### 5. Generate the voiceover
 
 Use an available local or free text-to-speech engine where practical. Check licensing and usage restrictions for the selected voice and service.
@@ -164,6 +184,18 @@ Use an available local or free text-to-speech engine where practical. Check lice
 - If pronunciation or timing is wrong, correct the script/audio before caption generation.
 
 Do not use a voice that imitates a real person without permission.
+
+### 5.1 Narration performance check
+
+Before accepting a voiceover, listen to it as a viewer rather than relying only on the generated waveform.
+
+- Check the first sentence for immediate clarity and natural delivery.
+- Identify robotic cadence, misplaced emphasis, unnatural pauses, rushed phrases, mispronunciations, clipped consonants, and inconsistent volume.
+- Give emphasis through natural phrasing and pauses, not exaggerated acting or artificial shouting.
+- Verify names, abbreviations, numbers, and uncommon words against the source and intended pronunciation.
+- Remove only unintended pauses; preserve pauses that help comprehension or emotional timing.
+- If a line sounds unnatural, revise the wording or regenerate that section. Do not attempt to hide a poor read with excessive speed or sound effects.
+- Re-listen to the complete narration after all edits and again in the final mix.
 
 ### 6. Obtain suitable background footage
 
@@ -185,6 +217,18 @@ Important rights rules:
 - If no suitable licensed footage is available, use original visuals or ask the user for footage.
 
 Build a reusable local footage library only from assets whose reuse rights are documented. Track each asset's source and license. Avoid showing the same background repeatedly when alternatives are available.
+
+### 6.1 Gameplay continuity and variety check
+
+Choose footage segments deliberately rather than filling the timeline with arbitrary gameplay.
+
+- Avoid repeating the same short gameplay segment, obvious loop, or identical camera view when suitable alternatives exist.
+- Track which source file and time range is used for each segment so repeated sections can be detected.
+- Match meaningful visual changes to story beats, such as a new person, decision, complication, or reveal, while keeping the gameplay as background rather than a literal reenactment.
+- Detect and reject frozen frames, loading screens, accidental pauses, abrupt unrelated scene changes, distracting HUD elements, and footage that becomes visually confusing after vertical cropping.
+- Check continuity across cuts: no sudden black frame, unintended jump in playback speed, or audio/video mismatch.
+- Keep footage visually varied but restrained. Do not add random cuts merely to create activity.
+- Verify documented reuse permissions for every selected clip and retain source/license records.
 
 ### 7. Build a visual plan
 
@@ -257,6 +301,19 @@ Use FFmpeg or the best available editing/rendering tools in the environment. For
 - Do not add filters, zooms, shakes, transitions, stickers, decorative graphics, or sound effects. Background music stays off unless explicitly requested.
 - Do not add a logo, watermark, or creator face unless requested.
 
+### 10.5 Originality and monetization-suitability review
+
+Before delivery, review the finished Short for originality and rights risks. This is a risk check, not a guarantee of YouTube monetization approval.
+
+- Do not simply read a Reddit post verbatim. Create a substantially original narration with a distinct structure and concise storytelling while preserving the source's meaning.
+- Add meaningful editorial value through selection, explanation, compression, narration, and deliberate editing; captions or an AI voice alone do not make reused material original.
+- Do not copy another channel's script, distinctive edit, branding, or compilation.
+- Verify that gameplay, music, sound effects, fonts, and other assets have documented permissions for the intended use, including commercial use where relevant.
+- Keep source URLs, creator/license details, attribution requirements, and proof of permission where available.
+- Remove private identifying information and avoid exposing usernames or details that are unnecessary to the story.
+- Flag uncertain ownership, unclear licenses, repetitive mass-produced output, or content that adds little original value. Ask the user before proceeding when a material rights issue cannot be resolved.
+- Never promise monetization or claim that a video is guaranteed to satisfy YouTube's monetization policies. Platform decisions depend on the complete channel and current policies.
+
 ### 11. Quality-control gate
 
 Before exporting, verify all of the following:
@@ -277,6 +334,31 @@ Before exporting, verify all of the following:
 - The ending feels intentional and does not contain an unnecessary outro.
 
 If a check fails, fix and render again. Do not label a video publish-ready if synchronization or rights checks are incomplete.
+
+### 11.1 Automated technical QC and viewer simulation
+
+Run a technical validation pass and a separate human-style viewing pass before calling a render publish-ready.
+
+**Technical checks**
+- Use ffprobe or an equivalent tool to verify actual dimensions, frame rate, duration, audio/video stream presence, and encoding.
+- Detect black or blank frames, frozen/repeated frames, unexpected frame-rate changes, black bars, and unintended aspect-ratio distortion.
+- Measure audio peak/true peak and loudness where tools support it; detect clipping, long unintended silence, and abrupt audio endings.
+- Validate that every caption event has a valid start/end time, that events are ordered, and that no words are missing, duplicated, or accidentally overlapping.
+- Confirm the actual custom font was loaded by the renderer and inspect a rendered frame to verify its appearance.
+- Check that the final file can be decoded and played from beginning to end. Preserve tool output and logs for failed checks.
+
+**Viewer simulation**
+- Watch the complete final render at normal playback speed with sound on. Do not rely only on a contact sheet or automated metrics.
+- Review the first three seconds separately: is the situation clear immediately, does the narration start without delay, and does the first frame fit the story?
+- Check whether a viewer unfamiliar with Reddit can follow who is involved, what happened, why it matters, and how it ends.
+- Notice any moment that feels slow, confusing, repetitive, visually distracting, or difficult to hear. Record its timestamp and fix it.
+- Check the final payoff and last frame; avoid abrupt cut-offs or unnecessary outros.
+- If a complete watch-through is not possible, state that limitation and do not claim full viewer review.
+
+**Release decision**
+- Mark each check as pass, fail, or not tested.
+- Fix critical failures and render again. Do not label the Short publish-ready while critical synchronization, playback, or rights checks remain unresolved.
+- Include a concise report of checks performed, failures fixed, remaining limitations, and the final release decision.
 
 ### 12. Deliverables
 
