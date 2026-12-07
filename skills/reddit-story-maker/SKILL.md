@@ -416,7 +416,7 @@ Before exporting, verify all of the following:
 - Captions match the actual spoken words.
 - Word timing is aligned to the final audio and suspicious regions have been checked.
 - No caption appears substantially early or late.
-- Captions are centered, plain, readable, show exactly one spoken word at a time, and contain no extra text or animation.
+- Narration captions are centered, plain, readable, and show exactly one spoken word at a time; they contain no words beyond the narration and the caption words themselves are not animated. Separate story overlays are governed by Sections 4.4 and 9.
 - The final video and narration have the required 1.20x speed-up, and captions were realigned to the sped-up audio.
 - Narration/music balance, clipping, silence, and loudness checks have been completed or clearly marked unavailable.
 - Visuals change in a way that supports the story; overlays are purposeful, mobile-readable, and do not obscure captions or gameplay.
