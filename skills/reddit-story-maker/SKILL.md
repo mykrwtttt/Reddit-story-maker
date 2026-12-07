@@ -23,30 +23,51 @@ Unless the user chooses otherwise:
 - Duration: default to a complete 35–55-second Short and keep it under 60 seconds unless the user explicitly requests a different limit. Choose duration from the story's natural length; never pad a weak story or cut essential context just to hit a number.
 - Voice: natural, conversational AI narration with expressive but believable delivery.
 - Visuals: use gameplay videos already stored in the user's Google Drive only. Select suitable Minecraft parkour or other gameplay from that Drive library. Never search the web, YouTube, stock sites, other cloud drives, or external sources for replacement gameplay. If Drive is unavailable, empty, or has no suitable clip, stop and ask the user; do not substitute footage from elsewhere.
-- Captions: simple, high-contrast text centered on the screen. The video itself remains the only background visual.
+- Captions: simple, high-contrast, one spoken word at a time, centered horizontally and vertically.
+- Story visuals: use a small number of purposeful overlays when they clarify a relationship, message, decision, timeline, or reveal. Gameplay remains the continuous background; overlays are a separate storytelling layer, not decoration.
 - Playback speed: make the complete finished video 1.20x faster than the source timeline (83.33% of the original duration). Preserve voice pitch where possible and regenerate caption timing after the speed change.
-- Editing: clean, direct cuts only when needed. No decorative effects.
-- No face-cam, creator persona, generic AI intro, title card, outro, or unnecessary on-screen text.
+- Editing: clean, direct cuts plus restrained story-led motion, pop-up cards, recreated chat bubbles, and sound cues when they make the story easier or more entertaining to follow. No random effects.
+- No face-cam, generic AI intro, or generic outro. Do not add overlays just to fill space; every graphic, sound, and trend reference must serve a specific story beat or viewer interaction.
 - The user selects the story before full production when multiple candidates are available.
 
 If the user says "let's do" or asks to start, begin the workflow. Ask only for choices that materially affect the output; otherwise use these defaults.
 
-## Strict final-output format (follow exactly)
+## Story-first final-output format
 
-The finished Short must contain only these two visual elements:
+The finished Short may use three coordinated layers:
 
-1. The actual video footage, filling the 9:16 frame.
-2. The narration captions, centered horizontally and vertically on the screen.
+1. **Background footage:** gameplay already stored in the user's Google Drive only, filling the 9:16 frame.
+2. **Narration captions:** exactly one spoken word at a time, centered horizontally and vertically, synchronized to the final narration.
+3. **Story overlays:** a small number of purposeful pop-ups or graphic cues that add context, show evidence, clarify choices, or make a reveal easier to understand.
 
-Nothing else may be added on screen. Do not add a title, headline, hook text separate from the spoken captions, subtitles header, username, subreddit label, source card, watermark, logo, emoji, progress bar, follow/subscribe prompt, call to action, end card, credits overlay, decorative shapes, or any other extra text or graphic. The hook must be spoken in the narration and shown only as its matching caption.
+Story overlays are now allowed; the old two-elements-only restriction is removed. Keep them selective: normally 2–4 meaningful overlay moments in a 35–55-second Short, not constant visual clutter. Examples include a recreated group-chat bubble, a short timeline, a relationship label, an evidence/receipt card, a two-choice verdict card, or a brief "context changed" marker. Do not pretend a recreated message or graphic is an authentic screenshot or source document. Label recreated chats when there is any chance of confusion.
 
-Caption appearance must stay plain and consistent, but must use a deliberate custom display font rather than the renderer's generic/default font. Use **Anton Bold** as the primary caption font (or a properly licensed bundled equivalent such as Archivo Black if Anton is unavailable). Bundle the actual font file with the project/assets, confirm the renderer loads it, and keep the font license with the project. Never silently fall back to a generic system font; report the fallback if the chosen font cannot be loaded. Keep high contrast and use only a subtle outline or shadow if needed for legibility. Show **one spoken word at a time**, centered horizontally and vertically. Each word must appear as it is spoken and disappear before the next word appears; do not display full sentence or multi-word caption lines. Keep the exact spoken wording and punctuation, with no added text. Do not use bouncing, zooming, popping, karaoke word highlighting, color-changing words, flashing, shaking, animated backgrounds, or other caption effects. The only change is the word itself being replaced in sync with the narration; keep the style static.
+Overlay rules:
+- Every overlay must perform a job: add information, make a relationship clear, emphasize a decision, signal a change in the story, or invite a specific viewer judgment.
+- Do not simply repeat the narration caption in a bigger font. Keep overlay wording short and readable at phone size.
+- Use a consistent visual language with one restrained accent colour; the channel's purple identity can be used as a small accent where it remains legible against gameplay.
+- Keep overlays inside mobile-safe areas and away from the central word captions. Do not cover essential gameplay action.
+- Use brief entrances/exits and simple motion only when it helps attention. Avoid constant bouncing, spinning, shaking, zooming, flashing, or notification spam.
+- Do not add generic subscribe prompts, fake notifications, meaningless counters, fake polls, or decorative emojis.
+- Keep the opening immediate: no logo intro, title card, or silent setup. Any opening overlay must be visible instantly and directly clarify the spoken hook.
 
-Do not add transitions, filters, camera shakes, artificial zooms, stickers, visual effects, or sound effects just to make the edit look busy. Keep the source footage natural and full-screen; use a straightforward cut only when a genuine scene change is needed. A subtle, reusable instrumental track may be used when a verified commercial-use license is available; otherwise keep music off.
+Caption rules remain strict:
+- Use **Anton Bold** as the primary caption font, or a properly licensed bundled equivalent such as Archivo Black.
+- Show one spoken word at a time, centered horizontally and vertically. Each word appears and disappears in sync with the actual narration.
+- Keep caption style static and consistent. Do not bounce, recolour, animate, flash, or karaoke-highlight the spoken words.
+- Preserve exact spoken wording and punctuation. Never add extra words to captions or stretch a word over the next spoken word.
+- Check legibility on a phone-sized preview and ensure overlays do not collide with captions.
 
-**Speed requirement:** apply a uniform 1.20x speed-up to the finished sequence, including the narration, using pitch-preserving audio time-stretch where supported. The final duration should be the original edited duration divided by 1.20. Then regenerate word-level alignment and captions against the sped-up final narration audio. Do not speed up the picture while leaving narration/captions on the old timeline. Verify the final exported file plays at the requested 1.20x pace and that speech remains clear.
+Sound design:
+- Use a quiet, story-appropriate instrumental bed only when its commercial-use licence is verified and documented. Otherwise, leave music off.
+- Add a small number of purposeful, properly licensed/original sound cues: for example, a soft message ping for a recreated chat, a restrained impact for a major reveal, a short record-stop for a contradiction, or a moment of near-silence before an important line.
+- Usually use 2–4 sound cues per Short at most. Do not add a sound to every cut or every caption word.
+- Keep narration clearly dominant. Duck music under speech and make sure effects do not mask consonants or important words.
+- Never use a recognisable meme sound, trending song, or creator's audio unless its use is permitted for this upload and the licence/permission is clear. A trend being popular does not make its audio free to reuse.
 
-If any later instruction conflicts with this minimal format, follow the user's latest explicit instruction.
+**Speed requirement:** apply a uniform 1.20x speed-up to the finished sequence, including narration, using pitch-preserving audio time-stretch where supported. The final duration should be the original edited duration divided by 1.20. Then regenerate word-level alignment and captions against the sped-up final narration audio. Do not speed up the picture while leaving narration/captions on the old timeline. Verify the final exported file plays at the requested 1.20x pace and that speech remains clear.
+
+If a later explicit user instruction changes any of these defaults, follow the user's latest instruction while preserving rights, factual accuracy, and readability.
 
 ## End-to-end workflow
 
@@ -176,6 +197,76 @@ After the first script draft, perform a dedicated compression edit:
 - Compare the draft and compressed version to ensure no important nuance, qualification, or source attribution was lost.
 - Prefer a shorter complete story over padding. Do not cut purely to hit an arbitrary duration.
 
+### 4.4 Engagement-first show design
+
+Do not treat the Short as a Reddit post read aloud over gameplay. Design each video as a compact entertainment segment that gives viewers something to notice, predict, judge, or debate. The story still comes first; engagement devices must arise naturally from its actual conflict.
+
+#### Build a viewer-participation loop
+
+For every selected story, define these before writing the final script:
+
+- **Relatable nerve:** the everyday experience behind the story (for example, group-chat exclusion, friendship loyalty, being left out, privacy boundaries, sibling favouritism, roommate habits, awkward dating expectations, or someone taking credit for another person's work).
+- **Central dilemma:** the specific choice or boundary viewers may disagree about.
+- **Two plausible readings:** when supported by the source, explain why each side might believe it is right. Do not invent a fake "both sides" debate when the facts clearly support only one interpretation.
+- **Mind-change detail:** the piece of context or reveal most likely to make a viewer reconsider their first judgment.
+- **Comment question:** one short, precise question that can be answered from the story. Avoid vague prompts such as "Thoughts?" or "What would you do?"
+
+Use this shape when it fits the story:
+1. Present the conflict immediately.
+2. Give only the context needed to understand the decision.
+3. Introduce a meaningful detail, message, or contradiction.
+4. Give the viewer a moment to form a provisional opinion (a brief line such as "At this point, whose side are you on?").
+5. Reveal the consequence or context that complicates that first opinion.
+6. End with one specific question that invites a reasoned verdict.
+
+The viewer should be able to make a mental choice before the payoff. Do not ask viewers to pause the video, comment before they know the outcome, or leave the Short to participate. Never withhold essential information just to manufacture comments.
+
+#### Rotate story-show formats
+
+Choose the format that best fits the source. Rotate formats instead of making every upload look interchangeable:
+- **Group-chat replay:** recreate only the relevant exchange as readable chat bubbles; distinguish recreated text from actual source material.
+- **Comment court:** set up the dilemma, show the strongest evidence for each side, then present a concise "your verdict" moment.
+- **Timeline reveal:** use two or three time markers to make a contradiction or delayed disclosure understandable.
+- **POV switch:** let the viewer understand one person's version, then reveal a relevant detail from the other person's perspective.
+- **One-detail twist:** visually isolate the one source-supported detail that changes how the earlier events look.
+- **Relationship map:** briefly clarify who is related to whom when the story would otherwise be confusing.
+
+These are creative options, not mandatory templates. Do not force a chat overlay onto a story with no messages, a verdict card onto a story with no genuine dilemma, or a twist structure onto a story with no twist. Do not use the same format three uploads in a row unless the user asks for a series.
+
+#### Add an original narrator point of view
+
+Where appropriate, include one or two short original observations that interpret the tension without inventing facts. Examples of the *type* of commentary: "The strange part isn't the refusal—it's when they finally mentioned it" or "That one detail changes the whole argument." Write fresh lines for each story; do not repeat a catchphrase mechanically. The narration must still distinguish the Reddit poster's claims from verified facts and commenters' opinions.
+
+#### Use internet culture and trends intelligently
+
+At production time, do a brief, dated scan of current short-form formats and relevant online conversations. Prefer trends that naturally match the story's subject or presentation, such as message-thread storytelling, reaction-pause formats, or a currently recognisable social dilemma. Record the trend's source, platform/region if known, and date checked.
+
+- Borrow the *structural idea* of a trend, not another creator's video, script, distinctive branding, or unlicensed sound.
+- Use current slang only when it fits the narrator and audience naturally. Usually zero or one slang reference is enough; never stuff every line with slang or use a term just because it is trending.
+- Use a live controversy only when it is directly relevant, independently verifiable, and necessary to understand the story. Separate verified facts from allegations, opinions, and Reddit claims. Do not use rumours, pile-ons, private-person callouts, or unrelated controversy as clickbait.
+- Do not force a trend into a story. A clear evergreen dilemma with a strong payoff is better than an irrelevant trend reference.
+- Trend references should widen the story's context, not replace the story or make the video depend on viewers knowing a specific meme.
+
+#### Comment and community design
+
+- End with one specific, neutral question that points to the story's actual decision. Good shapes include "Was that a fair boundary or an overreaction?" or "Should the friend have told them before the party?"
+- Prepare a pinned comment with a concise A/B framing only when both options are genuinely supported by the story. Do not use fake voting claims or tell viewers that a majority agrees when no such data exists.
+- When the channel receives comments, identify thoughtful disagreements and recurring questions. Use a future Short to respond to a comment when it adds value; do not expose a viewer's private details.
+- Build a small recurring channel tradition (for example, a consistent "verdict" card or a short phrase) but vary the story, argument, visuals, and payoff every upload.
+
+#### Per-video creative brief
+
+Before voiceover/rendering, prepare a compact brief containing:
+- Chosen format and why it fits this particular story
+- Relatable nerve and central dilemma
+- The viewer's provisional decision point
+- The final comment question and suggested pinned comment
+- Overlay cue list with exact text, timing, and purpose
+- Sound-effect cue list with timing and purpose
+- Music mood, or a note to leave music off
+- Any trend reference, with source/date and why it genuinely fits; otherwise state "no trend used"
+
+
 ### 5. Generate the voiceover
 
 Use an available local or free text-to-speech engine where practical. Check licensing and usage restrictions for the selected voice and service.
@@ -285,19 +376,22 @@ Technical implementation guidance:
 Use FFmpeg or the best available editing/rendering tools in the environment. For review of a rendered video or reference video, follow PREINFO.md: inspect timestamped frames extracted at regular intervals and scene changes, create contact sheets, then inspect additional full-resolution frames around suspicious moments. Review audio separately; frame sampling alone cannot validate audio or caption sync.
 
 - Canvas: 1080x1920, 9:16.
-- Keep the important action inside the vertical safe area.
-- Keep the footage full-screen and natural. Use only straightforward cuts when the source genuinely changes scene.
+- Keep important gameplay action and every overlay inside vertical mobile-safe areas.
+- Keep gameplay full-screen as the continuous background. Use suitable Drive footage and purposeful cuts; match visual changes to story beats rather than cutting randomly.
 - Apply the required uniform 1.20x speed-up to the complete edited sequence, including narration; preserve voice pitch where possible. Re-align captions after this speed change.
 - Avoid black bars, stretched footage, abrupt audio clipping, and unnecessary dead time.
 - Keep voiceover clear and dominant.
-- A subtle, reusable instrumental background track may be used by default only when its commercial-use license is verified and documented. If no verified track is available, leave music off rather than guessing about rights. Keep it well below narration and duck it during speech.
-- Use sound effects sparingly and only from reusable/licensed sources.
-- Captions must show one spoken word at a time, centered horizontally and vertically, with simple high-contrast styling.
-- Each word must be synchronized to its actual spoken timing; do not show full lines or phrase groups.
-- Do not add separate hook text, titles, labels, logos, watermarks, calls to action, end cards, emojis, or any other overlay.
-- Do not animate, highlight, bounce, or recolor the words. Only replace the displayed word as narration progresses.
-- Do not add filters, zooms, shakes, transitions, stickers, decorative graphics, or sound effects. Background music stays off unless explicitly requested.
-- Do not add a logo, watermark, or creator face unless requested.
+- Use a quiet instrumental bed only when its commercial-use licence is verified and documented. Choose a mood that supports the specific story rather than using the same generic track every time. Duck it under speech; allow a brief drop or near-silence before a major reveal when that improves the moment.
+- Add only the story-specific overlays planned in Section 4.4. Normally use 2–4 meaningful overlay moments; do not clutter the frame or repeat narration captions.
+- Overlay examples: short recreated chat bubbles, a relationship label, "context check", a concise timeline marker, a two-side verdict card, or a single evidence detail. Keep wording short, use consistent styling, and make recreated content clear as a recreation.
+- Use restrained motion for overlays only when it guides attention. No random zooms, shakes, glitches, emoji spam, fake app notifications, decorative transitions, or constant movement.
+- Use a small number of properly licensed/original sound effects from the Section 4.4 cue sheet. Prefer a few well-placed sounds over constant whooshes, pings, or meme sounds.
+- Background music and sound effects must not compete with narration or obscure individual spoken words.
+- Captions must show one spoken word at a time, centered horizontally and vertically, with the approved custom font and simple high-contrast styling.
+- Each caption word must be synchronized to its actual spoken timing. Do not show full lines or phrase groups.
+- Keep captions themselves static; do not bounce, highlight, recolour, shake, or animate the spoken words. Story overlays are a separate layer and must not collide with captions.
+- Do not add generic title cards, channel intros, subscribe prompts, end cards, watermarks, or logos unless specifically requested.
+- Do not add overlays or sound effects that are not in the approved creative brief. If the brief says none are appropriate, leave them out.
 
 ### 10.5 Originality and monetization-suitability review
 
@@ -325,7 +419,9 @@ Before exporting, verify all of the following:
 - Captions are centered, plain, readable, show exactly one spoken word at a time, and contain no extra text or animation.
 - The final video and narration have the required 1.20x speed-up, and captions were realigned to the sped-up audio.
 - Narration/music balance, clipping, silence, and loudness checks have been completed or clearly marked unavailable.
-- Visuals change in a way that supports the story.
+- Visuals change in a way that supports the story; overlays are purposeful, mobile-readable, and do not obscure captions or gameplay.
+- Sound effects and music support the emotional beats without competing with narration.
+- The Short contains one story-specific comment question; any pinned-comment suggestion is fair, factual, and not misleading.
 - Gameplay and music reuse rights are documented.
 - No private identifying details are exposed.
 - No accidental blank frames, frozen footage, black bars, render errors, or unintended silence remain.
@@ -370,6 +466,7 @@ Provide:
 - Source and license notes for footage/music.
 - Suggested YouTube title, short description, and relevant hashtags.
 - Audio QC notes (loudness/peak/silence checks and any processing).
+- The chosen story-show format, viewer dilemma, final comment question, suggested pinned comment, and overlay/sound cue sheet.
 - Optional performance-history entry and one learning note when post-publication metrics are supplied.
 - A short QC report including duration, resolution, caption-sync validation, and any limitations.
 
@@ -388,13 +485,13 @@ Apply a strict pass/fail filter before a candidate reaches the shortlist. Reject
 - The only appeal is shock, humiliation, harassment, private information, or an unverified accusation.
 - It substantially duplicates a previously used story or a recent candidate.
 
-Score each remaining candidate from 0–5 for hook strength, clarity, escalation, payoff, emotional interest, short-form suitability, and originality. Use the score as a decision aid, not as a substitute for judgment. Prefer stories with a clear setup and earned payoff; do not shortlist weak stories just to fill three slots. If fewer than three pass, show fewer and explain why. Record concise rejection reasons so the same weak candidates are not repeatedly reconsidered.
+Score each remaining candidate from 0–5 for hook strength, clarity, escalation, payoff, emotional/relatable interest, genuine discussion potential, short-form suitability, and originality. Consider trend fit only when a current, relevant trend is verified; never award points just because a topic is controversial. Use the score as a decision aid, not as a substitute for judgment. Prefer stories with a clear setup and earned payoff; do not shortlist weak stories just to fill three slots. If fewer than three pass, show fewer and explain why. Record concise rejection reasons so the same weak candidates are not repeatedly reconsidered.
 
 Before scripting, write a one-sentence story spine: who wants/does what, what goes wrong, and what changes at the end. If that spine is unclear, reject the candidate or request clarification rather than forcing a script.
 
 ### 10.2 Caption appearance and readability
 
-The default is one-word-at-a-time centered captions with no animation. Treat captions as the only on-screen text.
+The default is one-word-at-a-time centered narration captions with no animation. Story-specific overlays are allowed as a separate visual layer under Sections 4.4 and 9; captions remain the exact one-word narration layer and must not be confused with overlay text.
 
 - Display exactly one spoken word at a time, using its own aligned start and end timestamps.
 - Replace the previous word with the next word as the narration progresses; never combine words into a full line or phrase.
