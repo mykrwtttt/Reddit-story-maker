@@ -581,3 +581,45 @@ Compare videos at similar ages (for example, first 24 hours against first 24 hou
 ## Final principle
 
 A finished Short is not complete just because an MP4 rendered. It is complete only when the story is clear, the narration sounds natural, the visuals support the story, the footage rights are understood, and the captions have been aligned to and checked against the final voiceover audio.
+
+
+## User-requested workflow overrides (2026-12-07)
+
+These instructions are the latest explicit creative and source-selection requirements. They override conflicting earlier defaults in this file, including the broader subreddit discovery list and the no-opening-title-card rule.
+
+### Approved Reddit source communities
+
+For story discovery, search **only** these four communities unless the user explicitly changes the source list:
+
+1. r/tifu — https://www.reddit.com/r/tifu/
+2. r/confession — https://www.reddit.com/r/confession/
+3. r/AskReddit — https://www.reddit.com/r/AskReddit/?communityAnchorSource=daily_discussion
+4. r/Jokes — https://www.reddit.com/r/Jokes/?communityAnchorSource=daily_discussion
+
+Do not quietly add AITA, TrueOffMyChest, relationship subreddits, or other communities. Search recent and high-engagement posts within these four communities, then rank candidates using the existing story-quality rubric. For AskReddit, inspect individual replies and select a specific compelling response when it forms a coherent story; attribute it accurately as an AskReddit reply, not as the original question author's experience. For Jokes, preserve the joke's setup and payoff and do not turn unrelated comments into a single fictional account. Keep the canonical post/thread URL and identify whether the selected material is a post, question, reply, or joke. Never invent missing text or engagement metrics.
+
+### Opening Reddit-style title card
+
+Every finished Short must begin with a brief **dark-mode Reddit-inspired story card**, using the user's uploaded reference image as the visual direction. This is an intentional exception to the earlier default that prohibited title cards and generic opening overlays.
+
+- Show the selected Reddit post/story title prominently, with the source subreddit clearly identified.
+- Use a polished dark interface: near-black/charcoal panel, subtle rounded outline, compact header/avatar treatment, strong white title typography, and restrained Reddit-orange accent details. The card should feel like a native social discussion card, not a copied screenshot of an actual Reddit UI.
+- Use the channel handle **mykrwt** as the creator/profile label where the layout needs one. Do not invent a verification badge, Reddit identity, author identity, or platform endorsement.
+- Keep the card short (normally about 1.0–1.5 seconds), readable on a phone, and visually consistent with the supplied reference. Transition immediately into the story footage and narration; do not add a separate logo intro or a second title screen.
+- Do not fabricate upvote, comment, award, share, or view counts. If real engagement figures are displayed, they must come from the retrieved source and be labelled accurately; otherwise omit the metrics row or use non-numeric interface decoration.
+- The card title must match the selected source title or a clearly labelled concise editorial headline. Do not rewrite it in a way that changes the story's meaning.
+- Keep the opening card within mobile-safe margins and ensure its duration does not delay the spoken hook unnecessarily. Start narration on the card or immediately as it transitions out, unless the user explicitly asks for a silent card.
+
+### User-supplied sound effect from Google Drive
+
+The user will provide a sound-effect asset through their Google Drive. Treat that supplied Drive asset as the approved sound-effect source for this requested treatment.
+
+- Search the connected Google Drive for the sound-effect file the user identifies or provides. Use only a file actually found and accessible in the user's Drive; do not guess a filename or substitute a web download, stock effect, meme sound, or generated imitation.
+- Use the supplied effect primarily to punctuate the opening card's entrance/transition, or another clearly matching story beat if that is more suitable. Do not place it on every cut or every caption.
+- Keep it brief and mix it below narration so it never masks speech. Trim only as needed for clean timing; do not distort or loop it unnecessarily.
+- Record the exact Drive filename and file identifier in the production notes. If the Drive connection or supplied asset is not yet available, continue independent research/script work where possible, but do not render the final sound-designed video or claim the effect was added. Ask the user to connect Drive or identify/provide the asset when production reaches that step.
+- Do not add unrelated sound effects as substitutes. Existing music licensing and narration-priority rules still apply.
+
+### Pre-render validation
+
+Before rendering, confirm that the selected story came from one of the four approved communities, the opening card displays the correct title and subreddit, all displayed metrics are source-grounded, and the supplied Drive sound effect is available and correctly placed. If any required source or asset is unavailable, state the limitation rather than fabricating it.
