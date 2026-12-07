@@ -42,7 +42,7 @@ Nothing else may be added on screen. Do not add a title, headline, hook text sep
 
 Caption appearance must stay plain and consistent, but must use a deliberate custom display font rather than the renderer's generic/default font. Use **Anton Bold** as the primary caption font (or a properly licensed bundled equivalent such as Archivo Black if Anton is unavailable). Bundle the actual font file with the project/assets, confirm the renderer loads it, and keep the font license with the project. Never silently fall back to a generic system font; report the fallback if the chosen font cannot be loaded. Keep high contrast and use only a subtle outline or shadow if needed for legibility. Show **one spoken word at a time**, centered horizontally and vertically. Each word must appear as it is spoken and disappear before the next word appears; do not display full sentence or multi-word caption lines. Keep the exact spoken wording and punctuation, with no added text. Do not use bouncing, zooming, popping, karaoke word highlighting, color-changing words, flashing, shaking, animated backgrounds, or other caption effects. The only change is the word itself being replaced in sync with the narration; keep the style static.
 
-Do not add transitions, filters, camera shakes, artificial zooms, stickers, visual effects, or sound effects just to make the edit look busy. Keep the source footage natural and full-screen; use a straightforward cut only when a genuine scene change is needed. Background music is off by default. Add it only if the user explicitly asks for it.
+Do not add transitions, filters, camera shakes, artificial zooms, stickers, visual effects, or sound effects just to make the edit look busy. Keep the source footage natural and full-screen; use a straightforward cut only when a genuine scene change is needed. A subtle, reusable instrumental track may be used when a verified commercial-use license is available; otherwise keep music off.
 
 **Speed requirement:** apply a uniform 1.20x speed-up to the finished sequence, including the narration, using pitch-preserving audio time-stretch where supported. The final duration should be the original edited duration divided by 1.20. Then regenerate word-level alignment and captions against the sped-up final narration audio. Do not speed up the picture while leaving narration/captions on the old timeline. Verify the final exported file plays at the requested 1.20x pace and that speech remains clear.
 
@@ -155,14 +155,15 @@ Opening-line check:
 4. Is every claim supported by the Reddit source?
 If any answer is no, rewrite the opening before production.
 
-### 4.2 Hook testing before production
+### 4.2 Hook selection gate
 
-For the selected story, develop three distinct opening approaches that remain fully faithful to the source. Examples of approaches include starting with the central conflict, the unusual consequence, or the key decision. Do not create misleading clickbait or reveal a payoff that the source does not contain.
+Use the three opening candidates created in Section 4.1 as an internal test, not as three separate uploads.
 
 - Score each candidate for instant comprehension, specificity, curiosity, emotional relevance, and factual accuracy.
-- Select the strongest opening and explain the choice briefly in the production notes.
-- Keep the rest of the script consistent with the selected hook; do not change the underlying story to force a stronger opening.
-- Do not publish duplicate versions of the same Short merely to test small hook variations. Use the alternatives for internal review or a user-requested controlled test.
+- Reject any line that exaggerates the source, hides essential context, or promises a reveal that never happens.
+- Select the strongest line and record why it won in the production notes.
+- Make the first gameplay frame and first spoken sentence support the same premise.
+- Do not publish duplicate versions of the same Short just to test tiny wording changes unless the user explicitly requests a controlled experiment.
 
 ### 4.3 Story compression pass
 
@@ -235,9 +236,9 @@ For each scene, specify:
 
 - Narration phrase or word range
 - Approximate start and end time
-- Visual / gameplay segment
-- Any crop, zoom, pan, speed change, or transition
-- Sound effect or music cue, if useful
+- Visual / gameplay segment from the approved Drive source
+- Crop/framing choice only when needed to keep gameplay legible; under the default minimal-edit style, do not add zooms, pans, speed changes, or transitions
+- Sound effect or music cue, only when it adds clear value and has documented reuse rights
 
 Match visual changes to the meaning and emotional beat of the narration. Do not let decorative effects distract from the story. Keep the main action visible in the vertical crop. Prefer a meaningful gameplay change when the story moves to a new beat; as a rough review target, check whether the viewer sees a purposeful visual change every 2–4 seconds where the source footage allows it. This is not a command to add random cuts, zooms, or effects. Reuse only footage from the user's Google Drive as defined in Section 6.
 
@@ -316,7 +317,7 @@ Before delivery, review the finished Short for originality and rights risks. Thi
 Before exporting, verify all of the following:
 
 - Video is 9:16 and the intended resolution.
-- Runtime is within the requested limit and never above 90 seconds unless the user explicitly changes it.
+- Runtime is within the requested limit and under 60 seconds by default; exceed that only when the user explicitly changes the duration requirement.
 - Narration is complete, intelligible, and not clipped.
 - Captions match the actual spoken words.
 - Word timing is aligned to the final audio and suspicious regions have been checked.
@@ -430,31 +431,31 @@ Use the user's real channel analytics to improve the next upload. Treat every me
 
 #### Shorts analytics diagnosis
 
-Collect the exact video duration and the reporting window before judging average view duration. For each snapshot, record the date/time since publication and keep these measures distinct:
+Collect the exact video duration and reporting window before judging average view duration. Keep these measures distinct:
 
 - **Views:** total counted views; do not treat them as equivalent to engaged views.
-- **Engaged views:** views that meet YouTube's engaged-view definition; do not add them to total views or infer a retention rate from them.
-- **Stayed to watch / viewed vs. swiped away:** the opening decision metric. A weak result points first to the first frame, first spoken words, premise clarity, audio start, and dead time.
-- **Average view duration (AVD):** interpret as seconds, not decimal fractions. Calculate approximate average percentage viewed as AVD divided by exact video duration multiplied by 100. Label it approximate; looping and YouTube's metric definitions can affect interpretation.
+- **Engaged views:** a separate YouTube metric; do not add it to total views or infer a retention rate from it.
+- **Stayed to watch / viewed vs. swiped away:** the opening decision metric. If weak, inspect the first frame, first spoken words, premise clarity, audio start, and dead time first.
+- **Average view duration (AVD):** interpret as seconds, not decimal fractions. If exact duration is known, calculate an approximate AVD-to-duration ratio and label it approximate; Shorts looping and YouTube metric definitions can affect interpretation.
 - **Audience-retention graph:** use it to locate actual drop-off or replay moments when available. Do not invent timestamps from aggregate AVD.
-- **Likes, comments, shares:** useful supporting signals, but small counts on an early sample are weak evidence. Zero comments or shares alone do not prove the story failed.
+- **Likes, comments, shares:** supporting signals. Small counts on an early sample are weak evidence; zero comments or shares alone do not prove a story failed.
 
-For example, if a user reports a 23-second AVD for a Short under 60 seconds but does not give the exact duration, do not call the retention good or bad yet. Ask for the exact duration or retention percentage. If stayed-to-watch is around 44%, prioritize testing a clearer first frame and more immediately understandable cold open before changing the whole editing style. This is a diagnostic priority, not a universal pass/fail benchmark.
+If the user reports a 23-second AVD for a Short under 60 seconds but does not provide the exact duration, do not call retention good or bad yet. Ask for the exact duration or average percentage viewed. If stayed-to-watch is around 44%, prioritize testing a clearer first frame and a more immediately understandable cold open before changing the entire edit. This is a diagnostic priority, not a universal pass/fail benchmark.
 
-#### What to change next
+#### Diagnosis and next test
 
-For every analytics review, report four separate items:
+For every analytics review, report:
 
-1. **Observed:** repeat only the metrics the user actually supplied, with their time window.
-2. **Likely explanation:** give one or two testable causes and state uncertainty.
-3. **Next test:** prescribe one or two concrete changes for the next Short.
-4. **Keep fixed:** identify what should remain unchanged so the test is meaningful.
+1. **Observed:** only metrics the user actually supplied, with their time window.
+2. **Likely explanation:** one or two testable causes, clearly marked as hypotheses.
+3. **Next test:** one or two specific changes for the next Short.
+4. **Keep fixed:** elements that should remain unchanged so the test is interpretable.
 
 Use this order:
-- If stayed-to-watch is weak, test the first frame, first spoken line, immediate premise clarity, and zero-dead-air start.
-- If stayed-to-watch is reasonable but AVD / average percentage viewed is weak, inspect pacing, repeated context, narration clarity, escalation, and payoff placement.
-- If retention is reasonable but likes/comments/shares are weak, assess whether the story creates a genuine dilemma, surprise, or emotional response. Do not insert engagement bait as a substitute.
-- If all metrics are still based on a small or very recent sample, describe the result as preliminary. Do not promise a later spike or say "wait for the algorithm" instead of identifying a useful test.
+- Weak stayed-to-watch: test the first frame, first spoken line, immediate premise clarity, and zero-dead-air start.
+- Reasonable stayed-to-watch but weak AVD / average percentage viewed: inspect pacing, repeated context, narration clarity, escalation, and payoff placement.
+- Reasonable retention but weak likes/comments/shares: assess whether the story creates a genuine dilemma, surprise, or emotional response. Do not insert engagement bait as a substitute.
+- Very recent or small sample: call the result preliminary. Do not promise a later spike or say "wait for the algorithm" instead of identifying a useful test.
 
 Change only one or two major creative variables per upload where practical. Do not simultaneously change story type, hook, voice, speed, caption style, and gameplay treatment; otherwise the result will be difficult to interpret.
 
@@ -462,38 +463,7 @@ Change only one or two major creative variables per upload where practical. Do n
 
 Maintain an optional `data/performance-history.json` for videos the user actually publishes. Store only available facts: video ID/URL if supplied, publish date, exact duration, story category, hook approach, narration pace, caption/visual settings, and metric snapshots with their age since publication. Unknown values must remain null or be omitted; never infer a video ID, duration, title, or analytics.
 
-When the user shares YouTube Shorts analytics, diagnose the funnel in this order rather than making generic claims:
-
-1. **Viewed vs. swiped away / stayed to watch:** treat a low stayed-to-watch share as an opening problem to investigate first. Inspect the first frame, first spoken words, immediate premise clarity, audio start, and whether the video begins with dead time.
-2. **Average view duration and average percentage viewed:** interpret these relative to the exact video length. Never confuse a time display such as 0:22 with 0.22 seconds. Look for likely drop-off points in the retention graph when available.
-3. **Engagement:** likes and comments on a small number of views are weak evidence. Do not diagnose a story as bad from zero comments alone. Check whether the story gives viewers a meaningful emotional response or genuine dilemma without adding artificial calls to action.
-4. **Sample size and timing:** early metrics can move as more viewers are shown the Short. Treat them as an initial diagnostic signal, not a final verdict. Do not use "wait for the algorithm" to avoid identifying fixable creative problems.
-
-For every diagnosis, separate:
-- **Observed:** metrics the user actually supplied.
-- **Likely cause:** a testable explanation, not a certainty.
-- **Next change:** one or two specific changes to test.
-- **What to keep fixed:** preserve other elements so the test remains interpretable.
-
-If stayed-to-watch is weak, prioritize the cold open and first-frame relevance before changing background music, adding effects, or redesigning the entire video. Do not infer a specific retention problem from total views alone, and do not treat one early upload as proof that the niche or channel has failed. If the opening performs acceptably but average percentage viewed is weak, inspect pacing, repeated context, narration clarity, story escalation, and payoff placement. Do not assume captions alone caused poor retention without evidence.
-
-For each published video, store only useful fields such as:
-
-Maintain an optional data/performance-history.json for learning from videos the user actually publishes. Do not invent or estimate channel analytics.
-
-For each published video, store only useful fields such as:
-
-- Video ID or URL and publication date.
-- Story category and a short non-sensitive premise label.
-- Hook approach, narration duration, and pacing notes.
-- Caption style and visual/footage style.
-- Views, average view duration, viewed-vs-swiped-away rate, and retention milestones when the user provides or authorizes access to them.
-- Date and age of each metrics snapshot, because performance changes over time.
-- Brief notes about what worked and what did not.
-
-Use performance history to form cautious hypotheses about which story categories, hook approaches, pacing, caption treatments, and visual patterns are worth testing next. Compare videos at similar ages and avoid drawing conclusions from one upload or raw views alone. Do not promise that a pattern will go viral or guarantee future results.
-
-After each new metrics update, provide a short learning note with: one observed strength, one likely improvement, and one specific change to test next. Change one or two variables at a time where practical so results remain interpretable. Keep the user's creative defaults unless evidence and the user's approval justify changing them. Compare videos at similar ages (for example, first 24 hours against first 24 hours), and do not compare a fresh upload with a mature video's lifetime totals. Never store passwords, private account tokens, or unrelated personal information. If analytics are unavailable, ask the user to share metrics or continue without this loop.
+Compare videos at similar ages (for example, first 24 hours against first 24 hours), not a fresh upload's early numbers against another video's lifetime totals. After each update, provide one observed strength, one likely improvement, and one specific change to test next. Never store passwords, private account tokens, or unrelated personal information. If analytics are unavailable, ask the user to share metrics or continue without this loop.
 
 ## Operating modes
 
