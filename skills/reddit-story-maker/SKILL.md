@@ -20,7 +20,7 @@ Do not promise virality, views, or earnings. Optimize for viewer retention and o
 Unless the user chooses otherwise:
 
 - Format: vertical 9:16, 1080x1920.
-- Duration: aim for 45–60 seconds; never exceed 90 seconds.
+- Duration: default to a complete 35–55-second Short and keep it under 60 seconds unless the user explicitly requests a different limit. Choose duration from the story's natural length; never pad a weak story or cut essential context just to hit a number.
 - Voice: natural, conversational AI narration with expressive but believable delivery.
 - Visuals: use gameplay videos already stored in the user's Google Drive only. Select suitable Minecraft parkour or other gameplay from that Drive library. Never search the web, YouTube, stock sites, other cloud drives, or external sources for replacement gameplay. If Drive is unavailable, empty, or has no suitable clip, stop and ask the user; do not substitute footage from elsewhere.
 - Captions: simple, high-contrast text centered on the screen. The video itself remains the only background visual.
@@ -135,13 +135,16 @@ Present the script for user approval before expensive full video rendering unles
 
 Treat the first seconds as the highest-priority part of the edit. The goal is to make the premise immediately understandable and give viewers a reason to stay, without misleading them.
 
-- Start on the first spoken word and the actual story footage. No black lead-in, fade-in, logo, title card, channel introduction, or silent setup.
-- The opening sentence must contain a specific person/relationship, action, conflict, or consequence. Avoid vague teasers such as "you won't believe what happened" or context-free pronouns such as "she did this".
+- Start on the first spoken word and a story-relevant gameplay frame. The first audio and visible action should begin at 0.0 seconds; no black lead-in, fade-in, logo, title card, channel introduction, loading frame, or silent setup. Check the first frame at phone size, not only on a desktop preview.
+- The opening sentence must contain a specific person/relationship, action, conflict, or consequence. A viewer who has never seen the channel must understand the premise on the first listen. Avoid vague teasers such as "you won't believe what happened" or context-free pronouns such as "she did this".
+- Prefer a concrete, source-supported statement over a question-only hook. If the opening is a question, make the situation clear in the same sentence or immediately after it.
+- The first frame must visually fit the opening idea. Do not use an unrelated gameplay moment, blank frame, or slow camera movement as the opening.
 - Lead with the strongest accurate detail from the source. Do not invent stakes, exaggerate the source, or promise a twist that never arrives.
 - Establish the central question or conflict immediately. Give enough context to understand it, then move forward.
 - Deliver a meaningful new development frequently. Remove any sentence that repeats information, delays the decision, or adds background that does not affect the outcome.
 - Place the strongest reveal or consequence in the latter part of the video, but leave enough time for viewers to understand it. Do not pad the ending or add an engagement-bait outro.
-- Choose duration from the story's natural length. Prefer a tight 30–45 seconds when the complete story works at that length; use 45–60 seconds only when the story genuinely needs it. Never stretch a short story to reach a target.
+- Choose duration from the story's natural length. Prefer a tight 35–50 seconds when the complete story works at that length; use 50–59 seconds only when the story genuinely needs it. Never stretch a short story to reach a target.
+- As a rough planning check, a 35–55-second narration will often land around 90–135 words depending on voice pace and pauses. This is not a quota: measured final audio duration and clarity take priority over word count.
 - Read the script aloud at the intended 1.20x final pace before rendering. If the hook is unclear, the narration sounds rushed, or any sentence is hard to understand, revise it.
 - Create three genuinely different, source-faithful opening-line candidates during scripting. Score each for instant clarity, specificity, curiosity, and accuracy; select the strongest. Do not render three versions unless the user asks for testing.
 
@@ -236,7 +239,7 @@ For each scene, specify:
 - Any crop, zoom, pan, speed change, or transition
 - Sound effect or music cue, if useful
 
-Match visual changes to the meaning and emotional beat of the narration. Do not let decorative effects distract from the story. Keep the main action visible in the vertical crop.
+Match visual changes to the meaning and emotional beat of the narration. Do not let decorative effects distract from the story. Keep the main action visible in the vertical crop. Prefer a meaningful gameplay change when the story moves to a new beat; as a rough review target, check whether the viewer sees a purposeful visual change every 2–4 seconds where the source footage allows it. This is not a command to add random cuts, zooms, or effects. Reuse only footage from the user's Google Drive as defined in Section 6.
 
 ### 8. Create captions from the FINAL voiceover audio
 
@@ -286,7 +289,7 @@ Use FFmpeg or the best available editing/rendering tools in the environment. For
 - Apply the required uniform 1.20x speed-up to the complete edited sequence, including narration; preserve voice pitch where possible. Re-align captions after this speed change.
 - Avoid black bars, stretched footage, abrupt audio clipping, and unnecessary dead time.
 - Keep voiceover clear and dominant.
-- Use quiet, mood-appropriate background music only when it adds value. Music must be properly licensed for the intended use.
+- A subtle, reusable instrumental background track may be used by default only when its commercial-use license is verified and documented. If no verified track is available, leave music off rather than guessing about rights. Keep it well below narration and duck it during speech.
 - Use sound effects sparingly and only from reusable/licensed sources.
 - Captions must show one spoken word at a time, centered horizontally and vertically, with simple high-contrast styling.
 - Each word must be synchronized to its actual spoken timing; do not show full lines or phrase groups.
@@ -343,7 +346,7 @@ Run a technical validation pass and a separate human-style viewing pass before c
 
 **Viewer simulation**
 - Watch the complete final render at normal playback speed with sound on. Do not rely only on a contact sheet or automated metrics.
-- Review the first three seconds separately: is the situation clear immediately, does the narration start without delay, and does the first frame fit the story?
+- Review the first three seconds separately: is the situation clear immediately, does the narration start on frame one, does the first frame fit the story, and is there any dead air or unrelated opening footage? If the hook needs context, is that context delivered without delaying the conflict?
 - Check whether a viewer unfamiliar with Reddit can follow who is involved, what happened, why it matters, and how it ends.
 - Notice any moment that feels slow, confusing, repetitive, visually distracting, or difficult to hear. Record its timestamp and fix it.
 - Check the final payoff and last frame; avoid abrupt cut-offs or unnecessary outros.
@@ -399,6 +402,7 @@ The default is one-word-at-a-time centered captions with no animation. Treat cap
 - Preserve punctuation with the spoken word where appropriate; do not add words that are not in the narration.
 - Keep each word visible for its actual spoken duration and avoid gaps or overlaps unless the audio genuinely contains a pause.
 - Keep the caption centered as required. Ensure the footage behind the center is not so visually busy that the word becomes difficult to read; do not move captions away from the center.
+- Never force a word to remain visible over the next spoken word just to satisfy a minimum display time. If words are too fast to read, fix narration pacing or articulation, then rerun alignment; do not falsify timestamps.
 - Maintain the same font, outline/shadow, and centered placement throughout the video.
 - Avoid all animation and visual effects on captions.
 - Keep captions static; no advanced animation is needed.
@@ -422,6 +426,42 @@ Complete all narration edits, mixing, speed changes, and trims before running fi
 
 ### 10.4 Performance learning loop
 
+Use the user's real channel analytics to improve the next upload. Treat every metric as evidence with context, not as a verdict about the whole channel.
+
+#### Shorts analytics diagnosis
+
+Collect the exact video duration and the reporting window before judging average view duration. For each snapshot, record the date/time since publication and keep these measures distinct:
+
+- **Views:** total counted views; do not treat them as equivalent to engaged views.
+- **Engaged views:** views that meet YouTube's engaged-view definition; do not add them to total views or infer a retention rate from them.
+- **Stayed to watch / viewed vs. swiped away:** the opening decision metric. A weak result points first to the first frame, first spoken words, premise clarity, audio start, and dead time.
+- **Average view duration (AVD):** interpret as seconds, not decimal fractions. Calculate approximate average percentage viewed as AVD divided by exact video duration multiplied by 100. Label it approximate; looping and YouTube's metric definitions can affect interpretation.
+- **Audience-retention graph:** use it to locate actual drop-off or replay moments when available. Do not invent timestamps from aggregate AVD.
+- **Likes, comments, shares:** useful supporting signals, but small counts on an early sample are weak evidence. Zero comments or shares alone do not prove the story failed.
+
+For example, if a user reports a 23-second AVD for a Short under 60 seconds but does not give the exact duration, do not call the retention good or bad yet. Ask for the exact duration or retention percentage. If stayed-to-watch is around 44%, prioritize testing a clearer first frame and more immediately understandable cold open before changing the whole editing style. This is a diagnostic priority, not a universal pass/fail benchmark.
+
+#### What to change next
+
+For every analytics review, report four separate items:
+
+1. **Observed:** repeat only the metrics the user actually supplied, with their time window.
+2. **Likely explanation:** give one or two testable causes and state uncertainty.
+3. **Next test:** prescribe one or two concrete changes for the next Short.
+4. **Keep fixed:** identify what should remain unchanged so the test is meaningful.
+
+Use this order:
+- If stayed-to-watch is weak, test the first frame, first spoken line, immediate premise clarity, and zero-dead-air start.
+- If stayed-to-watch is reasonable but AVD / average percentage viewed is weak, inspect pacing, repeated context, narration clarity, escalation, and payoff placement.
+- If retention is reasonable but likes/comments/shares are weak, assess whether the story creates a genuine dilemma, surprise, or emotional response. Do not insert engagement bait as a substitute.
+- If all metrics are still based on a small or very recent sample, describe the result as preliminary. Do not promise a later spike or say "wait for the algorithm" instead of identifying a useful test.
+
+Change only one or two major creative variables per upload where practical. Do not simultaneously change story type, hook, voice, speed, caption style, and gameplay treatment; otherwise the result will be difficult to interpret.
+
+#### Performance history
+
+Maintain an optional `data/performance-history.json` for videos the user actually publishes. Store only available facts: video ID/URL if supplied, publish date, exact duration, story category, hook approach, narration pace, caption/visual settings, and metric snapshots with their age since publication. Unknown values must remain null or be omitted; never infer a video ID, duration, title, or analytics.
+
 When the user shares YouTube Shorts analytics, diagnose the funnel in this order rather than making generic claims:
 
 1. **Viewed vs. swiped away / stayed to watch:** treat a low stayed-to-watch share as an opening problem to investigate first. Inspect the first frame, first spoken words, immediate premise clarity, audio start, and whether the video begins with dead time.
@@ -435,7 +475,7 @@ For every diagnosis, separate:
 - **Next change:** one or two specific changes to test.
 - **What to keep fixed:** preserve other elements so the test remains interpretable.
 
-If stayed-to-watch is weak, prioritize the cold open and first-frame relevance before changing background music, adding effects, or redesigning the entire video. If the opening performs acceptably but average percentage viewed is weak, inspect pacing, repeated context, narration clarity, story escalation, and payoff placement. Do not assume captions alone caused poor retention without evidence.
+If stayed-to-watch is weak, prioritize the cold open and first-frame relevance before changing background music, adding effects, or redesigning the entire video. Do not infer a specific retention problem from total views alone, and do not treat one early upload as proof that the niche or channel has failed. If the opening performs acceptably but average percentage viewed is weak, inspect pacing, repeated context, narration clarity, story escalation, and payoff placement. Do not assume captions alone caused poor retention without evidence.
 
 For each published video, store only useful fields such as:
 
@@ -453,7 +493,7 @@ For each published video, store only useful fields such as:
 
 Use performance history to form cautious hypotheses about which story categories, hook approaches, pacing, caption treatments, and visual patterns are worth testing next. Compare videos at similar ages and avoid drawing conclusions from one upload or raw views alone. Do not promise that a pattern will go viral or guarantee future results.
 
-After each new metrics update, provide a short learning note with: one observed strength, one likely improvement, and one specific change to test next. Change one or two variables at a time where practical so results remain interpretable. Keep the user's creative defaults unless evidence and the user's approval justify changing them. Never store passwords, private account tokens, or unrelated personal information. If analytics are unavailable, ask the user to share metrics or continue without this loop.
+After each new metrics update, provide a short learning note with: one observed strength, one likely improvement, and one specific change to test next. Change one or two variables at a time where practical so results remain interpretable. Keep the user's creative defaults unless evidence and the user's approval justify changing them. Compare videos at similar ages (for example, first 24 hours against first 24 hours), and do not compare a fresh upload with a mature video's lifetime totals. Never store passwords, private account tokens, or unrelated personal information. If analytics are unavailable, ask the user to share metrics or continue without this loop.
 
 ## Operating modes
 
